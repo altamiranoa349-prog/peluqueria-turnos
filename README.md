@@ -98,7 +98,7 @@ todo levantado con **Docker Compose** en un solo comando.
 Requisitos: [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
 ```bash
-git clone <url-del-repositorio>
+git clone https://github.com/altamiranoa349-prog/peluqueria-turnos.git
 cd peluqueria-turnos
 cp .env.example .env        # en Windows (PowerShell): Copy-Item .env.example .env
 # Editá .env y poné una contraseña en POSTGRES_PASSWORD
@@ -406,4 +406,4 @@ docker run --rm -v "$PWD:/app" -v peluqueria-m2:/root/.m2 -w /app maven:3.9-ecli
 
 ---
 
-Hecho por **[Tu nombre]** · Analista en Computación · [LinkedIn](https://www.linkedin.com/in/tu-usuario) · [GitHub](https://github.com/tu-usuario)
+Hecho por **[Tu nombre]** · Analista en Computación · [LinkedIn](https://www.linkedin.com/in/tu-usuario) · [GitHub](https://github.com/altamiranoa349-prog)
