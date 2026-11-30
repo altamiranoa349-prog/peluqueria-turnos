@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Turnos · Peluquería Río Cuarto</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script type="module" src="js/turnos.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+    <div class="barra-interior">
+        <a class="marca" href="panel.html">
+            <span class="marca-icono" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="22" r="3.5"/><path d="M13 12.5 25 23M13 19.5 25 9"/></svg>
+            </span>
+            <span class="marca-texto">Peluquería <strong>Río Cuarto</strong></span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Principal"></nav>
+        <div class="usuario-menu" id="usuario-menu"></div>
+    </div>
+</header>
+
+<main id="contenido" class="contenedor">
+    <div class="encabezado-pagina">
+        <h1 id="titulo-pagina">Turnos</h1>
+        <p class="subtitulo" id="subtitulo-pagina">Reservá un turno nuevo o revisá los que ya tenés.</p>
+    </div>
+
+    <!-- Reserva en 4 pasos (no se muestra a los peluqueros) -->
+    <section id="reservar" class="seccion" aria-labelledby="titulo-reserva" hidden>
+        <h2 id="titulo-reserva" class="titulo-seccion">Sacar turno</h2>
+        <ol class="pasos">
+            <li class="paso" id="paso-servicio">
+                <div class="paso-encabezado"><span class="paso-numero">1</span><h3>Elegí el servicio</h3></div>
+                <div class="opciones" id="opciones-servicio"></div>
+            </li>
+            <li class="paso" id="paso-peluquero">
+                <div class="paso-encabezado"><span class="paso-numero">2</span><h3>Elegí con quién</h3></div>
+                <div class="opciones" id="opciones-peluquero"></div>
+            </li>
+            <li class="paso" id="paso-horario">
+                <div class="paso-encabezado"><span class="paso-numero">3</span><h3>Elegí día y horario</h3></div>
+                <div class="dias" id="opciones-dia" role="group" aria-label="Días"></div>
+                <div id="opciones-hora" aria-live="polite"></div>
+            </li>
+            <li class="paso" id="paso-confirmar">
+                <div class="paso-encabezado"><span class="paso-numero">4</span><h3>Confirmá la reserva</h3></div>
+                <div id="resumen-reserva"></div>
+            </li>
+        </ol>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-listado">
+        <div class="seccion-cabecera">
+            <h2 id="titulo-listado">Listado de turnos</h2>
+            <span class="contador" id="contador"></span>
+        </div>
+        <form id="filtros" class="filtros">
+            <div class="campo">
+                <label for="filtro-desde">Desde</label>
+                <input id="filtro-desde" name="desde" type="date">
+            </div>
+            <div class="campo">
+                <label for="filtro-hasta">Hasta</label>
+                <input id="filtro-hasta" name="hasta" type="date">
+            </div>
+            <div class="campo">
+                <label for="filtro-estado">Estado</label>
+                <select id="filtro-estado" name="estado">
+                    <option value="">Todos</option>
+                    <option value="PENDIENTE">Pendientes</option>
+                    <option value="COMPLETADO">Completados</option>
+                    <option value="CANCELADO">Cancelados</option>
+                </select>
+            </div>
+            <div class="campo" id="campo-peluquero">
+                <label for="filtro-peluquero">Peluquero</label>
+                <select id="filtro-peluquero" name="peluqueroId">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="campo campo--busqueda" id="campo-busqueda">
+                <label for="filtro-q">Buscar</label>
+                <input id="filtro-q" name="q" type="search" placeholder="Cliente o servicio">
+            </div>
+            <div class="filtros-acciones">
+                <button type="reset" class="boton boton--fantasma">Limpiar filtros</button>
+            </div>
+        </form>
+        <div id="listado" aria-live="polite"></div>
+    </section>
+</main>
+</body>
+</html>

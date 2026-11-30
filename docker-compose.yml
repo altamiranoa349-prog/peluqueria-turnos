@@ -1,0 +1,49 @@
+# Levanta la base de datos y la aplicación con un solo comando:
+#     docker compose up --build
+# (la primera vez, copiá .env.example como .env)
+
+name: peluqueria-turnos
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-peluqueria}
+      POSTGRES_USER: ${POSTGRES_USER:-peluqueria}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD. Copiá .env.example como .env}
+      TZ: America/Argentina/Cordoba
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Los scripts de db/ (esquema + datos de prueba) se ejecutan solo la primera vez,
+      # cuando el volumen está vacío. Para empezar de cero: docker compose down -v
+      - ./db:/docker-entrypoint-initdb.d:ro
+    ports:
+      # Publicado solo en 127.0.0.1: se puede abrir con DBeaver/pgAdmin desde esta
+      # computadora, pero no queda expuesto a la red.
+      - "127.0.0.1:${DB_HOST_PORT:-5432}:5432"
+    healthcheck:
+      # Por TCP (-h 127.0.0.1): mientras corren los scripts iniciales, PostgreSQL todavía
+      # no escucha por red, así que la app no arranca antes de que estén los datos.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-peluqueria}
+      DB_USER: ${POSTGRES_USER:-peluqueria}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD. Copiá .env.example como .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SESSION_TIMEOUT_MINUTES: ${SESSION_TIMEOUT_MINUTES:-480}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+
+volumes:
+  pgdata:

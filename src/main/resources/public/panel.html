@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel · Peluquería Río Cuarto</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script type="module" src="js/panel.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+    <div class="barra-interior">
+        <a class="marca" href="panel.html">
+            <span class="marca-icono" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="22" r="3.5"/><path d="M13 12.5 25 23M13 19.5 25 9"/></svg>
+            </span>
+            <span class="marca-texto">Peluquería <strong>Río Cuarto</strong></span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Principal"></nav>
+        <div class="usuario-menu" id="usuario-menu"></div>
+    </div>
+</header>
+
+<!-- El contenido depende del rol: lo arma js/panel-admin.js, panel-peluquero.js o panel-cliente.js -->
+<main id="contenido" class="contenedor">
+    <div class="cargando" role="status"><span class="spinner" aria-hidden="true"></span>Cargando…</div>
+</main>
+</body>
+</html>

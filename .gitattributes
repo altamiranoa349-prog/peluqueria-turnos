@@ -1,0 +1,5 @@
+# Finales de línea Unix (LF) en todo el repo: los archivos se usan dentro de
+# contenedores Linux (scripts SQL, Dockerfile) y así no cambian según el sistema operativo.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
